@@ -1,0 +1,57 @@
+name: iOS Build (Task Manager App)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Module 13 & 14/Task_Manager_APP/**"
+      - ".github/workflows/ios-build.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "Module 13 & 14/Task_Manager_APP/**"
+      - ".github/workflows/ios-build.yml"
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: "Module 13 & 14/Task_Manager_APP"
+
+jobs:
+  build-ios:
+    name: Build iOS (unsigned)
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.5
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run tests
+        run: flutter test
+
+      # No Apple certificate is configured, so build without code signing.
+      - name: Build iOS release
+        run: flutter build ios --release --no-codesign
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p build/ios/ipa/Payload
+          cp -R build/ios/iphoneos/Runner.app build/ios/ipa/Payload/
+          cd build/ios/ipa
+          zip -qr task_manager_app-unsigned.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: task-manager-ios-unsigned
+          path: "Module 13 & 14/Task_Manager_APP/build/ios/ipa/task_manager_app-unsigned.ipa"

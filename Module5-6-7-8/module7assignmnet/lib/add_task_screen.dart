@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:module7assignmnet/todo_list_screen.dart';
 
 class AddTaskScreen extends StatefulWidget {
   const AddTaskScreen({super.key});
@@ -70,7 +69,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                           borderRadius: BorderRadius.circular(16),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.05),
+                              color: Colors.black.withValues(alpha: 0.05),
                               blurRadius: 8,
                               offset: const Offset(0, 2),
                             ),
@@ -81,7 +80,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                             Container(
                               padding: const EdgeInsets.all(8),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFE91E63).withOpacity(0.15),
+                                color: const Color(0xFFE91E63).withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: const Icon(
@@ -124,7 +123,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                           borderRadius: BorderRadius.circular(16),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.05),
+                              color: Colors.black.withValues(alpha: 0.05),
                               blurRadius: 8,
                               offset: const Offset(0, 2),
                             ),
@@ -175,7 +174,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (context) => TodoListScreen()));
+                      Navigator.pop(context);
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF7C4DFF),
